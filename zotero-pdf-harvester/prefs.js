@@ -1,0 +1,13 @@
+pref("extensions.pdfharvester.autoFetchOnAdd", false);
+pref("extensions.pdfharvester.skipIfHasPDF", true);
+pref("extensions.pdfharvester.renameAttachment", true);
+pref("extensions.pdfharvester.unpaywallEmail", "zotero-pdf-harvester@example.org");
+pref("extensions.pdfharvester.coreApiKey", "");
+pref("extensions.pdfharvester.ezproxyPrefix", "");
+pref("extensions.pdfharvester.requestTimeoutMs", 25000);
+pref("extensions.pdfharvester.maxConcurrency", 3);
+pref("extensions.pdfharvester.minPdfSizeBytes", 8192);
+pref("extensions.pdfharvester.enabledSources", "[\"arxiv\",\"biorxiv\",\"unpaywall\",\"openalex\",\"semantic_scholar\",\"pmc\",\"europe_pmc\",\"crossref\",\"core\",\"doaj\",\"scihub\",\"landing_page\",\"custom_resolvers\"]");
+pref("extensions.pdfharvester.scihubMirrors", "https://sci-hub.ee, https://sci-hub.se, https://sci-hub.st, https://sci-hub.ru");
+pref("extensions.pdfharvester.scihubAutoAdded", false);
+pref("extensions.pdfharvester.customResolvers", "[]");

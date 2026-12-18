@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero PDF Harvester",
+  "version": "1.1.0",
+  "description": "多渠道学术全文 PDF 获取插件：支持开放获取全渠道（Unpaywall / OpenAlex / Semantic Scholar / arXiv / bioRxiv / PMC / Europe PMC / CORE / Crossref / DOAJ）、Sci-Hub 兜底获取 SCI 全文（多镜像自动故障转移）、页面直链提取、高校 EZproxy 代理与自定义解析源规则引擎。",
+  "author": "Zotero Dev",
+  "homepage_url": "https://github.com/local/zotero-pdf-harvester",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "pdf-harvester@local.zotero",
+      "update_url": "https://github.com/local/zotero-pdf-harvester/raw/main/update.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "10.*"
+    }
+  }
+}

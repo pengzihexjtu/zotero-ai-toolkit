@@ -1,0 +1,11 @@
+pdf-harvester-menu-fetch =
+    .label = 获取全文 PDF（多渠道）
+pdf-harvester-menu-force-fetch =
+    .label = 强制重新获取全文 PDF
+pdf-harvester-menu-diagnose =
+    .label = 探测可用 PDF 渠道（不下载）
+pdf-harvester-menu-collection-fetch =
+    .label = 批量获取本分类缺失的全文 PDF
+pdf-harvester-menu-settings =
+    .label = PDF Harvester 设置...
+pdf-harvester-prefs-title = PDF Harvester（多渠道全文获取）

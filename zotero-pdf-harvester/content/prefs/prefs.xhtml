@@ -1,0 +1,185 @@
+<vbox id="pdf-harvester-prefs-root"
+      xmlns="http://www.mozilla.org/keymaster/gatekeeper/there.is.only.xul"
+      xmlns:html="http://www.w3.org/1999/xhtml"
+      flex="1">
+  <html:style>
+    .ph-container {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "Microsoft YaHei", sans-serif;
+      padding: 8px 4px 20px 4px;
+      color: inherit;
+      max-width: 760px;
+    }
+    .ph-section {
+      border: 1px solid rgba(128, 128, 128, 0.28);
+      border-radius: 8px;
+      padding: 12px 14px;
+      margin-bottom: 14px;
+      background: rgba(128, 128, 128, 0.04);
+    }
+    .ph-section h3 {
+      margin: 0 0 10px 0;
+      font-size: 14px;
+      font-weight: 600;
+    }
+    .ph-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 8px;
+      flex-wrap: wrap;
+    }
+    .ph-row label.ph-label {
+      min-width: 170px;
+      font-size: 12.5px;
+    }
+    .ph-input {
+      flex: 1;
+      min-width: 240px;
+      padding: 5px 8px;
+      border-radius: 4px;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      background: transparent;
+      color: inherit;
+      font-size: 12.5px;
+    }
+    .ph-textarea {
+      width: 100%;
+      box-sizing: border-box;
+      min-height: 150px;
+      padding: 8px;
+      border-radius: 6px;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      background: transparent;
+      color: inherit;
+      font-family: Consolas, "Courier New", monospace;
+      font-size: 12px;
+      line-height: 1.45;
+    }
+    .ph-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(220px, 1fr));
+      gap: 6px 14px;
+    }
+    .ph-check {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 12.5px;
+      cursor: pointer;
+    }
+    .ph-hint {
+      font-size: 11.5px;
+      opacity: 0.78;
+      margin: 4px 0 8px 0;
+      line-height: 1.45;
+    }
+    .ph-btn-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+    .ph-btn {
+      padding: 5px 12px;
+      border-radius: 5px;
+      border: 1px solid rgba(128, 128, 128, 0.45);
+      background: rgba(37, 99, 235, 0.12);
+      color: inherit;
+      cursor: pointer;
+      font-size: 12.5px;
+    }
+    .ph-btn:hover {
+      background: rgba(37, 99, 235, 0.24);
+    }
+    .ph-status {
+      font-size: 12px;
+      margin-top: 6px;
+      min-height: 18px;
+    }
+  </html:style>
+
+  <html:div class="ph-container">
+    <html:div class="ph-section">
+      <html:h3>常规抓取行为</html:h3>
+      <html:div class="ph-row">
+        <html:label class="ph-check">
+          <html:input type="checkbox" id="ph-autoFetchOnAdd"/>
+          新增文献条目时自动在后台尝试获取全文 PDF
+        </html:label>
+      </html:div>
+      <html:div class="ph-row">
+        <html:label class="ph-check">
+          <html:input type="checkbox" id="ph-skipIfHasPDF"/>
+          若条目已存在有效本地 PDF 附件则自动跳过（避免重复）
+        </html:label>
+      </html:div>
+      <html:div class="ph-row">
+        <html:label class="ph-check">
+          <html:input type="checkbox" id="ph-renameAttachment"/>
+          按“第一作者 - 年份 - 标题.pdf”规范命名新导入的附件
+        </html:label>
+      </html:div>
+      <html:div class="ph-row">
+        <html:label class="ph-label" for="ph-maxConcurrency">批量并发数 (1-8)：</html:label>
+        <html:input class="ph-input" type="number" min="1" max="8" id="ph-maxConcurrency" style="max-width: 90px; flex: 0;"/>
+        <html:label class="ph-label" for="ph-requestTimeoutMs" style="min-width: 130px;">单请求超时 (ms)：</html:label>
+        <html:input class="ph-input" type="number" min="5000" max="120000" step="1000" id="ph-requestTimeoutMs" style="max-width: 110px; flex: 0;"/>
+      </html:div>
+    </html:div>
+
+    <html:div class="ph-section">
+      <html:h3>全文获取渠道（开放获取 / Sci-Hub / 机构代理）</html:h3>
+      <html:div class="ph-grid" id="ph-sources-grid">
+        <html:label class="ph-check"><html:input type="checkbox" data-source="arxiv"/> arXiv（预印本直连 + 标题匹配）</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="biorxiv"/> bioRxiv / medRxiv</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="unpaywall"/> Unpaywall（全球 OA 聚合）</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="openalex"/> OpenAlex（DOI + 标题检索）</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="semantic_scholar"/> Semantic Scholar OA</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="pmc"/> PubMed Central (PMC)</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="europe_pmc"/> Europe PMC</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="crossref"/> Crossref PDF 直链</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="core"/> CORE（开放仓储）</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="doaj"/> DOAJ（开放获取期刊）</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="scihub"/> Sci-Hub（SCI 付费全文兜底，需 DOI）</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="landing_page"/> DOI 落地页 / EZproxy 智能解析</html:label>
+        <html:label class="ph-check"><html:input type="checkbox" data-source="custom_resolvers"/> 自定义解析源规则引擎</html:label>
+      </html:div>
+      <html:p class="ph-hint">渠道优先级即上方列表顺序：先尝试开放获取渠道，再走 Sci-Hub 兜底，最后解析落地页与自定义规则。</html:p>
+      <html:div style="height: 10px;"></html:div>
+      <html:div class="ph-row">
+        <html:label class="ph-label" for="ph-unpaywallEmail">Unpaywall 联系邮箱：</html:label>
+        <html:input class="ph-input" type="text" id="ph-unpaywallEmail" placeholder="your-email@university.edu"/>
+      </html:div>
+      <html:div class="ph-row">
+        <html:label class="ph-label" for="ph-coreApiKey">CORE API Key（可选）：</html:label>
+        <html:input class="ph-input" type="text" id="ph-coreApiKey" placeholder="留空也可使用公共限额"/>
+      </html:div>
+      <html:div class="ph-row">
+        <html:label class="ph-label" for="ph-ezproxyPrefix">高校 EZproxy 代理前缀：</html:label>
+        <html:input class="ph-input" type="text" id="ph-ezproxyPrefix" placeholder="例如 https://ezproxy.example.edu/login?url="/>
+      </html:div>
+      <html:div style="margin-bottom: 8px;">
+        <html:label class="ph-label" for="ph-scihubMirrors" style="display: block; margin-bottom: 4px; font-size: 12.5px;">Sci-Hub 镜像地址（每行一个，按顺序依次尝试）：</html:label>
+        <html:textarea class="ph-textarea" id="ph-scihubMirrors" spellcheck="false" style="min-height: 62px;" placeholder="https://sci-hub.ee&#10;https://sci-hub.se&#10;https://sci-hub.st&#10;https://sci-hub.ru"></html:textarea>
+        <html:p class="ph-hint" style="margin-bottom: 0;">
+          Sci-Hub 仅按 DOI（或条目 URL / PMID）检索，命中真实 PDF 即停止并自动尝试下一个镜像；遇到验证码或无法访问的镜像会自动跳过。若所有镜像均失效，可在此替换为当时可用的新域名。请确保使用行为符合所在地区法律法规。
+        </html:p>
+      </html:div>
+    </html:div>
+
+    <html:div class="ph-section">
+      <html:h3>自定义解析源规则引擎（JSON）</html:h3>
+      <html:p class="ph-hint">
+        可自由添加机构全文库、预印本镜像或任何自定义 PDF 解析源。支持多镜像数组自动故障转移、HTML 页面自动提取 PDF（自动识别 meta / embed / iframe / object / href 链接）及自定义正则。<html:br/>
+        可用占位符：<html:code>{doi}</html:code>、<html:code>{doi_encoded}</html:code>、<html:code>{title_encoded}</html:code>、<html:code>{pmid}</html:code>、<html:code>{pmcid}</html:code>、<html:code>{arxiv}</html:code>、<html:code>{url_encoded}</html:code>
+      </html:p>
+      <html:textarea class="ph-textarea" id="ph-customResolvers" spellcheck="false"></html:textarea>
+      <html:div class="ph-btn-row">
+        <html:button class="ph-btn" id="ph-btn-save" type="button">保存全部设置</html:button>
+        <html:button class="ph-btn" id="ph-btn-example" type="button">插入规则模板示例</html:button>
+        <html:button class="ph-btn" id="ph-btn-format" type="button">校验并格式化 JSON</html:button>
+      </html:div>
+      <html:div class="ph-status" id="ph-status"></html:div>
+    </html:div>
+  </html:div>
+</vbox>

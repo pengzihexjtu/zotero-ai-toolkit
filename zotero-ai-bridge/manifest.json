@@ -1,0 +1,20 @@
+{
+  "manifest_version": 2,
+  "name": "Zotero AI Bridge (MCP & Full Control)",
+  "version": "1.1.2",
+  "description": "赋予 AI 全面读取、写入与控制 Zotero 的本地桥接插件：内置零依赖 Streamable HTTP MCP 服务与 REST API，支持文献检索、DOI 自动建库、PDF 导入、联动全文抓取、分类/标签/笔记/批注管理及界面直接控制。",
+  "author": "Zotero Dev",
+  "homepage_url": "https://github.com/local/zotero-ai-bridge",
+  "icons": {
+    "48": "icons/icon.svg",
+    "96": "icons/icon.svg"
+  },
+  "applications": {
+    "zotero": {
+      "id": "ai-bridge@local.zotero",
+      "update_url": "https://github.com/local/zotero-ai-bridge/raw/main/update.json",
+      "strict_min_version": "7.0",
+      "strict_max_version": "10.*"
+    }
+  }
+}

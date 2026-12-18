@@ -1,0 +1,11 @@
+pdf-harvester-menu-fetch =
+    .label = Fetch Full-Text PDF (Multi-Source)
+pdf-harvester-menu-force-fetch =
+    .label = Force Re-fetch Full-Text PDF
+pdf-harvester-menu-diagnose =
+    .label = Probe Available PDF Sources
+pdf-harvester-menu-collection-fetch =
+    .label = Batch Fetch Missing PDFs in Collection
+pdf-harvester-menu-settings =
+    .label = PDF Harvester Settings...
+pdf-harvester-prefs-title = PDF Harvester

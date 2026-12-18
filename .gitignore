@@ -1,0 +1,9 @@
+# Local test outputs & temporary artifacts
+output/
+.agents/
+.workbuddy/
+**/.workbuddy/
+*.log
+*.tmp
+.DS_Store
+Thumbs.db

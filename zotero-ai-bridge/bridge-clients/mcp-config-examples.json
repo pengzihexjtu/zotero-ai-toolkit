@@ -1,0 +1,36 @@
+{
+  "_comment_streamable_http": "推荐：适用于原生支持 Streamable HTTP MCP 的客户端（如 Antigravity / Cursor / Windsurf / Cline 等）",
+  "streamable_http_example": {
+    "mcpServers": {
+      "zotero": {
+        "url": "http://127.0.0.1:23119/zotero-ai/mcp"
+      }
+    }
+  },
+  "_comment_streamable_http_with_token": "若在 Zotero 插件设置中开启了 Bearer Token 鉴权，加上 headers 即可",
+  "streamable_http_with_auth_example": {
+    "mcpServers": {
+      "zotero": {
+        "url": "http://127.0.0.1:23119/zotero-ai/mcp",
+        "headers": {
+          "Authorization": "Bearer YOUR_ZOTERO_AI_TOKEN"
+        }
+      }
+    }
+  },
+  "_comment_stdio_windows": "备用：适用于仅支持 stdio 的 MCP 客户端（零 Node/Python 依赖，直接通过 Windows PowerShell 转发）",
+  "stdio_windows_example": {
+    "mcpServers": {
+      "zotero": {
+        "command": "powershell.exe",
+        "args": [
+          "-NoProfile",
+          "-ExecutionPolicy",
+          "Bypass",
+          "-File",
+          "d:/Antigravity/Zotero/zotero-ai-bridge/bridge-clients/mcp-stdio-bridge.ps1"
+        ]
+      }
+    }
+  }
+}
